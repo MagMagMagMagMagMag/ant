@@ -21,7 +21,7 @@ public:
 
         window->Bind(wxEVT_CLOSE_WINDOW, &App::exit, this);
         
-        auto* speed = new wxSlider(window, wxID_ANY, 10, 1, 50);
+        auto* speed = new wxSlider(window, wxID_ANY, 1, 1, 50);
         auto* layout = new wxBoxSizer(wxVERTICAL);
         steptxt = new wxStaticText(window, wxID_ANY, "Steps : 0");
         steptxt->SetForegroundColour(*wxBLACK);
@@ -37,7 +37,6 @@ public:
 
         tick.SetOwner(this);
         Bind(wxEVT_TIMER, &App::step, this, tick.GetId());
-        tick.Start(50 / speed->GetValue());
 
         return true;
     }
